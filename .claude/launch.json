@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "loki-mode: Frontend (Vite React)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000,
+      "cwd": ".agents/skills/loki-mode/examples/todo-app-generated/frontend"
+    },
+    {
+      "name": "loki-mode: Backend (Express/ts-node)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3001,
+      "cwd": ".agents/skills/loki-mode/examples/todo-app-generated/backend"
+    },
+    {
+      "name": "Antigravity: Auto Preview Server",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [".agent/scripts/auto_preview.py", "start", "3000"],
+      "port": 3000
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"python3 -c \\\"\\npath = r'C:/Users/snehal/OneDrive/Documents/Endurance/index.html'\\nwith open(path, 'r', encoding='utf-8') as f:\\n    lines = f.readlines()\\n# Remove lines 3981-4164 (0-index...",
+  "error": "Exit code 49\nPython was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.",
+  "timestamp": "2026-03-18T12:07:12.589Z",
+  "retry_count": 1
+}

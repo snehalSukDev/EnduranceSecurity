@@ -1,0 +1,14 @@
+.agents
+.claude
+*.tar.gz
+*.zip
+zrok.exe
+zrok-*.log
+zrok-*.txt
+node_modules
+*.md
+skills-lock.json
+COMPLETE_FILE_TREE.txt
+DIRECTORY_STRUCTURE_SUMMARY.md
+QUICK_REFERENCE.md
+AGENTS.md

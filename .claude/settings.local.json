@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(python \"C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\\.claude\\\\skills\\\\ui-ux-pro-max\\\\scripts\\\\search.py\" \"cybersecurity enterprise dark professional animations\" --design-system -p \"Endurance Security\")",
+      "Bash(python \"C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\\.claude\\\\skills\\\\ui-ux-pro-max\\\\scripts\\\\search.py\" \"animation micro-interaction hover scroll\" --domain ux)",
+      "Bash(powershell -Command \"Start-Process -FilePath 'C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\\zrok.exe' -ArgumentList 'share','public','http://localhost:8765' -WorkingDirectory 'C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance' -RedirectStandardOutput 'C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\\zrok-output.txt' -RedirectStandardError 'C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\\zrok-error.txt' -WindowStyle Hidden; Write-Host 'zrok started'; Start-Sleep 6; Get-Content 'C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\\zrok-output.txt' -ErrorAction SilentlyContinue; Get-Content 'C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\\zrok-error.txt' -ErrorAction SilentlyContinue\")",
+      "Bash(./zrok.exe status:*)",
+      "Read(//c/Users/snehal/OneDrive/Documents/Endurance/$APPDATA/zrok/**)",
+      "Read(//c/Users/snehal/OneDrive/Documents/Endurance/$HOME/.zrok/**)",
+      "Bash(./zrok.exe disable:*)",
+      "Bash(powershell -Command \"Start-Process -FilePath 'C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\\zrok.exe' -ArgumentList 'share','public','--headless','http://localhost:8765' -WorkingDirectory 'C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance' -RedirectStandardOutput 'C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\\zrok-live.log' -RedirectStandardError 'C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\\zrok-live-err.log' -WindowStyle Hidden -PassThru | Select-Object Id\" 2>&1)",
+      "Bash(powershell -Command \"Get-Process -Id 13468 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,HasExited\" 2>&1)",
+      "Bash(npm install:*)",
+      "Bash(vercel:*)",
+      "Bash(powershell -Command \"Get-Process vercel -ErrorAction SilentlyContinue | Select-Object Id,CPU,WorkingSet\" 2>&1)",
+      "Bash(curl:*)"
+    ]
+  }
+}
