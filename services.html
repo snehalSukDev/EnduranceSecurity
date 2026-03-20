@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Endurance Security</title>
+  <meta name="description"
+    content="Full-spectrum cybersecurity services — penetration testing, managed security, risk & compliance, advisory, and incident response.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --void: #070D1A;
+      --abyss: #0A1220;
+      --surface: #0E1A2E;
+      --surface-2: #132038;
+      --surface-3: #1A2D4A;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-hot: rgba(0, 102, 255, 0.45);
+      --white: #F1FAEE;
+      --silver: #A8DADC;
+      --muted: #4A7A9B;
+      --ghost: #1E3A5F;
+      --red: #0066FF;
+      --red-dim: rgba(0, 102, 255, 0.12);
+      --red-glow: rgba(0, 102, 255, 0.28);
+      --ice: #00E5FF;
+      --ice-dim: rgba(0, 229, 255, 0.10);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --font-body: 'DM Sans', sans-serif;
+      --sp-1: 8px;
+      --sp-2: 16px;
+      --sp-3: 24px;
+      --sp-4: 32px;
+      --sp-5: 48px;
+      --sp-6: 64px;
+      --sp-7: 96px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--void);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      /* padding: 0 24px; */
+    }
+
+
+    /* ============================================
+   NAVIGATION
+   ============================================ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 var(--sp-4);
+      height: 72px;
+      display: flex;
+      align-items: center;
+      transition: background 0.4s, border-color 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(4, 8, 15, 0.95);
+      backdrop-filter: blur(20px);
+      border-color: var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 196px;
+      height: 46px;
+      position: relative;
+    }
+
+    .nav-logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: 9px;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-5);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--red);
+      transition: width 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--white);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--silver);
+      transition: all 0.3s;
+    }
+
+    .page-hero {
+      padding-top: calc(var(--sp-7) + 72px);
+      padding: var(--sp-7) 0 var(--sp-6);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0, 102, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 102, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(0, 102, 255, 0.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .page-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ice);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--ice);
+      opacity: 0.4;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 60px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .page-hero h1 em {
+      font-style: normal;
+      color: var(--red);
+    }
+
+    .page-hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 640px;
+      line-height: 1.75;
+    }
+
+    .section {
+      padding: var(--sp-7) 0;
+    }
+
+    .section-alt {
+      background: var(--abyss);
+    }
+
+    /* SERVICE CARDS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: var(--sp-5);
+    }
+
+    .svc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .svc-card:hover {
+      border-color: var(--border-hot);
+      transform: translateY(-4px);
+    }
+
+    .svc-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .svc-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--red-dim);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .svc-card h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .svc-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .svc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .svc-list li {
+      font-size: 13px;
+      color: var(--silver);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .svc-list li::before {
+      content: '→';
+      color: var(--red);
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .svc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ice);
+      text-decoration: none;
+      margin-top: auto;
+      transition: gap 0.2s;
+    }
+
+    .svc-link:hover {
+      gap: 10px;
+    }
+
+    .svc-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+
+    /* ============================================
+   FOOTER
+   ============================================ */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: var(--sp-7) 0 var(--sp-4);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 32% 68%;
+      gap: var(--sp-6);
+      margin-bottom: var(--sp-6);
+      padding-bottom: var(--sp-6);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-5);
+      align-items: start;
+    }
+
+    .footer-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 6px 24px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ice);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      word-break: break-all;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: var(--sp-3);
+      margin-bottom: var(--sp-4);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 8px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .social-btn:hover {
+      background: var(--red-dim);
+      border-color: var(--border-hot);
+      color: var(--red);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: var(--sp-3);
+      letter-spacing: -0.01em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a,
+    .footer-nav-grid a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s, padding-left 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-links a::before,
+    .footer-nav-grid a::before {
+      content: '→';
+      font-size: 11px;
+      color: var(--ghost);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover,
+    .footer-nav-grid a:hover {
+      color: var(--silver);
+    }
+
+    .footer-links a:hover::before,
+    .footer-nav-grid a:hover::before {
+      color: var(--red);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-legal a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover {
+      color: var(--silver);
+    }
+
+    @media (max-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-right {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-right {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      footer {
+        padding: var(--sp-5) 0 var(--sp-3);
+      }
+
+      .footer-right {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-nav-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .footer-legal {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    }
+
+
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* Page Loader */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--void);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+    }
+
+    .page-loader.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-bar {
+      width: 180px;
+      height: 2px;
+      background: var(--ghost);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .loader-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), #2D8B8B, var(--ice));
+      border-radius: 2px;
+      animation: loader-sweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes loader-sweep {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-loader loaded" id="pageLoader">
+    <div>
+      <div
+        style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;text-align:center;margin-bottom:12px;">
+        Endurance Security</div>
+      <div class="loader-bar">
+        <div class="loader-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo.png" alt="Endurance Security Logo">
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="certifications.html">Certifications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Core Capabilities</div>
+      <h1>Full-Spectrum<br><em>Security Services</em></h1>
+      <p>From offensive red team operations to 24x7 managed detection and AI security governance — end-to-end coverage
+        for every risk domain.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="services-grid">
+
+        <!-- 01 -->
+        <div class="svc-card">
+          <div><span class="svc-num">01</span></div>
+          <div class="svc-icon">🔴</div>
+          <h3>Cybersecurity Solutions</h3>
+          <p>Full-scope offensive security — penetration testing, red team operations, and vulnerability management
+            across every attack surface.</p>
+          <div class="svc-divider"></div>
+          <ul class="svc-list">
+            <li>Enterprise penetration testing — network, web, API, cloud</li>
+            <li>Red team and purple team adversarial operations</li>
+            <li>AI / LLM red teaming and adversarial ML assessments</li>
+            <li>Vulnerability assessment and exposure management</li>
+            <li>Security architecture design and review</li>
+            <li>IAM/PAM security and endpoint protection</li>
+          </ul>
+          <a href="contact.html" class="svc-link">Learn More →</a>
+        </div>
+
+        <!-- 02 -->
+        <div class="svc-card">
+          <div><span class="svc-num">02</span></div>
+          <div class="svc-icon">🔄</div>
+          <h3>Security Transformation</h3>
+          <p>Transform your security program from reactive to resilient — SOC architecture, Zero Trust, DevSecOps, and
+            SIEM/SOAR engineering.</p>
+          <div class="svc-divider"></div>
+          <ul class="svc-list">
+            <li>Security program design and maturity elevation</li>
+            <li>SOC architecture, optimization, and managed detection</li>
+            <li>SIEM engineering — Splunk, Sentinel, ArcSight, ELK</li>
+            <li>SOAR design and IR workflow automation</li>
+            <li>Zero Trust architecture strategy and implementation</li>
+            <li>DevSecOps integration and secure SDLC design</li>
+          </ul>
+          <a href="contact.html" class="svc-link">Learn More →</a>
+        </div>
+
+        <!-- 03 -->
+        <div class="svc-card">
+          <div><span class="svc-num">03</span></div>
+          <div class="svc-icon">🛡️</div>
+          <h3>Managed Security Services</h3>
+          <p>24x7 AI-augmented threat detection and response, managed SIEM/SOAR, continuous monitoring, and on-demand
+            incident response.</p>
+          <div class="svc-divider"></div>
+          <ul class="svc-list">
+            <li>24x7 managed threat detection and response (MDR)</li>
+            <li>AI-augmented SOC with UEBA and behavioral analytics</li>
+            <li>Continuous vulnerability scanning and exposure monitoring</li>
+            <li>Managed SIEM, SOAR, and log management</li>
+            <li>Threat intelligence and adversary tracking</li>
+            <li>Insider threat monitoring and DLP management</li>
+          </ul>
+          <a href="contact.html" class="svc-link">Learn More →</a>
+        </div>
+
+        <!-- 04 -->
+        <div class="svc-card">
+          <div><span class="svc-num">04</span></div>
+          <div class="svc-icon">📋</div>
+          <h3>Risk & Compliance</h3>
+          <p>Enterprise risk programs aligned to NIST CSF, ISO 27001, and regulatory requirements — HIPAA, SOX, PCI-DSS,
+            SOC 2, and more.</p>
+          <div class="svc-divider"></div>
+          <ul class="svc-list">
+            <li>Enterprise risk program design (NIST CSF, ISO 27001)</li>
+            <li>Regulatory compliance: HIPAA, SOX, PCI-DSS, SOC 2</li>
+            <li>Third-party and vendor risk assessment programs</li>
+            <li>IT and OT/ICS security risk assessment</li>
+            <li>Data privacy and protection compliance (CDPSE-led)</li>
+            <li>Board-level risk reporting and CISO advisory</li>
+          </ul>
+          <a href="contact.html" class="svc-link">Learn More →</a>
+        </div>
+
+        <!-- 05 -->
+        <div class="svc-card">
+          <div><span class="svc-num">05</span></div>
+          <div class="svc-icon">💡</div>
+          <h3>Advisory Services</h3>
+          <p>CISO-as-a-Service, AI security governance, M&A due diligence, and executive security briefings from
+            seasoned practitioners.</p>
+          <div class="svc-divider"></div>
+          <ul class="svc-list">
+            <li>CISO-as-a-Service and fractional security leadership</li>
+            <li>Security strategy and multi-year roadmapping</li>
+            <li>AI security governance and NIST AI RMF alignment</li>
+            <li>M&A cybersecurity due diligence and integration</li>
+            <li>Regulatory readiness and audit preparation</li>
+            <li>Executive and board-level security briefings</li>
+          </ul>
+          <a href="contact.html" class="svc-link">Learn More →</a>
+        </div>
+
+        <!-- 06 -->
+        <div class="svc-card">
+          <div><span class="svc-num">06</span></div>
+          <div class="svc-icon">🚨</div>
+          <h3>Incident Response & Crisis</h3>
+          <p>24x7 IR retainer, digital forensics, ransomware response, breach management, and tabletop exercises for
+            rapid containment and recovery.</p>
+          <div class="svc-divider"></div>
+          <ul class="svc-list">
+            <li>24x7 incident response retainer and emergency IR</li>
+            <li>DFIR — digital forensics across endpoint, network, cloud</li>
+            <li>Ransomware response, containment, and recovery</li>
+            <li>Insider threat and data exfiltration investigation</li>
+            <li>Crisis communications and executive breach management</li>
+            <li>Tabletop exercises and breach simulation programs</li>
+          </ul>
+          <a href="contact.html" class="svc-link">Learn More →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="display:inline-flex; text-decoration:none;">
+            <div class="nav-logo-text">
+              <div class="nav-logo-mark">
+                <img src="images/logo.png" alt="Endurance Security Logo">
+              </div>
+            </div>
+          </a>
+          <p style="color: white;">Independent cybersecurity, data protection, and privacy solutions for organizations
+            across public and private sectors. US-based. Business-first.</p>
+          <a href="mailto:info@endurancesecurity.com"
+            style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--ice);text-decoration:none;margin-top:4px;letter-spacing:0.04em;">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0;">
+              <rect x="1" y="3" width="14" height="10" rx="2" />
+              <path d="M1 5l7 5 7-5" />
+            </svg>
+            info@endurancesecurity.com
+          </a>
+          <div class="footer-socials" style="margin-top:12px;">
+            <a href="#" class="social-btn" aria-label="Facebook">f</a>
+            <a href="#" class="social-btn" aria-label="Twitter">&#120143;</a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <div>
+            <div class="footer-col-title">Quick Links</div>
+            <ul class="footer-nav-grid">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="tools.html">Tools</a></li>
+              <li><a href="certifications.html">Certifications</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Contact</div>
+            <a href="mailto:info@endurancesecurity.com" class="footer-email-link">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0;">
+                <rect x="1" y="3" width="14" height="10" rx="2" />
+                <path d="M1 5l7 5 7-5" />
+              </svg>
+              info@endurancesecurity.com
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          &copy; 2026 Endurance Security, LLC. All rights reserved. &middot; United States
+        </div>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('open');
+    });
+  </script>
+  <script>
+    const loader = document.getElementById('pageLoader');
+    // Show loader on page navigation
+    document.querySelectorAll('a[href]').forEach(link => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('mailto') || href.startsWith('tel')) return;
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const fill = document.querySelector('.loader-fill');
+        if (loader) {
+          loader.style.transition = 'none';
+          loader.style.opacity = '1';
+          loader.style.visibility = 'visible';
+          loader.classList.remove('loaded');
+          if (fill) { fill.style.animation = 'none'; fill.offsetHeight; fill.style.animation = ''; }
+        }
+        setTimeout(() => { window.location.href = href; }, 600);
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -225,13 +225,13 @@
       width: 196px;
       height: 46px;
       position: relative;
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 10px;
+      /* background: rgba(255, 255, 255, 0.94); */
+      /* border-radius: 10px; */
       /* padding: 5px; */
-      box-shadow:
+      /* box-shadow:
         0 0 0 1px rgba(255, 255, 255, 0.18),
         0 2px 16px rgba(0, 0, 0, 0.35);
-      flex-shrink: 0;
+      flex-shrink: 0; */
     }
 
     .nav-logo-mark img {
@@ -846,8 +846,8 @@
     }
 
     .services-header {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      /* display: grid; */
+      /* grid-template-columns: 1fr 1fr; */
       gap: var(--sp-6);
       align-items: end;
       margin-bottom: var(--sp-3);
@@ -1002,8 +1002,10 @@
     }
 
     .service-desc {
+      font-family: 'Poppins', sans-serif;
       font-size: 13px;
-      color: var(--muted);
+      color: white;
+      letter-spacing: 1px;
       line-height: 1.72;
       flex: 1;
     }
@@ -1281,6 +1283,121 @@
       .ind-scroll-wrap {
         height: 360px;
       }
+    }
+
+
+    /* ---- Industries: centered header + horizontal marquee ---- */
+    .isc-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto var(--sp-6);
+    }
+
+    .isc-marquee-outer {
+      position: relative;
+      overflow: hidden;
+      padding: 8px 0 16px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+
+    .isc-marquee-track {
+      display: flex;
+      gap: 14px;
+      animation: isc-scroll-left 36s linear infinite;
+      width: max-content;
+      padding: 4px 2px;
+    }
+
+    .isc-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes isc-scroll-left {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .isc-card {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      width: 186px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-decoration: none;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease-out-expo);
+    }
+
+    .isc-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--ice));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .isc-card:hover {
+      border-color: var(--border-hot);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 102, 255, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .isc-card:hover::before {
+      opacity: 1;
+    }
+
+    .isc-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .isc-card:hover .isc-icon {
+      transform: scale(1.08);
+    }
+
+    .isc-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .isc-name {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .isc-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      line-height: 1.6;
+      margin-top: auto;
     }
 
     /* ============================================
@@ -1821,7 +1938,8 @@
     }
 
     .why-endo-desc {
-      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
       color: var(--silver);
       line-height: 1.75;
       border-left: 2px solid var(--border-hot);
@@ -1973,11 +2091,77 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 280px 1fr 1fr 1fr;
+      grid-template-columns: 32% 68%;
       gap: var(--sp-6);
       margin-bottom: var(--sp-6);
       padding-bottom: var(--sp-6);
       border-bottom: 1px solid var(--border);
+    }
+
+    .footer-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-5);
+      align-items: start;
+    }
+
+    .footer-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 6px 24px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+
+    .footer-nav-grid a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+
+    .footer-nav-grid a:hover {
+      color: var(--silver);
+    }
+
+    .footer-nav-grid a::before {
+      content: '→';
+      font-size: 11px;
+      color: var(--ghost);
+      transition: color 0.2s;
+    }
+
+    .footer-nav-grid a:hover::before {
+      color: var(--red);
+    }
+
+    .footer-nav-grid a {
+      position: relative;
+      padding-left: 0;
+      transition: color 0.2s, padding-left 0.2s var(--ease-out-expo);
+      color: white;
+    }
+
+    .footer-nav-grid a:hover {
+      padding-left: 6px;
+    }
+
+    .footer-email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ice);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      word-break: break-all;
     }
 
     .footer-brand p {
@@ -2392,6 +2576,10 @@
       position: relative;
       overflow: hidden;
       transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease-out-expo);
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
 
     .ais-card::before {
@@ -2489,14 +2677,18 @@
     }
 
     .ais-bullets li {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--silver);
-      letter-spacing: 0.02em;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+
+      /* letter-spacing: 0.02em; */
       display: flex;
       align-items: flex-start;
       gap: 8px;
       line-height: 1.5;
+
+
+      color: white;
+      letter-spacing: 1px;
     }
 
     .ais-bullets li::before {
@@ -2536,9 +2728,11 @@
     }
 
     .ais-tool-chip {
-      font-family: var(--font-mono);
+      font-family: 'Poppins', sans-serif;
+
       font-size: 10px;
       color: var(--silver);
+      letter-spacing: 1px;
       background: var(--surface-3);
       border: 1px solid var(--border);
       padding: 3px 9px;
@@ -2639,6 +2833,10 @@
         grid-template-columns: 1fr 1fr;
       }
 
+      .footer-right {
+        grid-template-columns: 1fr 1fr;
+      }
+
       .proof-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -2680,12 +2878,45 @@
         grid-template-columns: 1fr;
       }
 
+      .footer-right {
+        grid-template-columns: 1fr 1fr;
+      }
+
       .proof-grid {
         grid-template-columns: 1fr 1fr;
       }
 
       .hero-trust {
         flex-wrap: wrap;
+      }
+
+      .hero-badge {
+        bottom: 24% !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      footer {
+        padding: var(--sp-5) 0 var(--sp-3);
+      }
+
+      .footer-right {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-nav-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .footer-legal {
+        flex-wrap: wrap;
+        gap: 12px;
       }
     }
 
@@ -3291,25 +3522,21 @@
         <div class="nav-logo-mark">
           <img src="images/logo.png" alt="Endurance Security Logo">
         </div>
-        <!-- <div class="nav-logo-text">
-          Endurance Security
-          <span>Cybersecurity Solutions</span>
-        </div> -->
       </a>
 
       <ul class="nav-links">
-        <li><a>Home </a></li>
-        <li><a>About</a></li>
-
-        <li><a>Services</a></li>
-        <li><a>Certifications</a></li>
-        <li><a>Contact</a></li>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="">About</a></li>
+        <li><a href="">Services</a></li>
+        <li><a href="">Tools</a></li>
+        <li><a href="">Certifications</a></li>
+        <li><a href="">Contact</a></li>
       </ul>
 
-      <div class="nav-cta">
+      <!-- <div class="nav-cta">
         <a href="tel:+1-800-000-0000" class="btn btn-ghost">+1 (800) 000-0000</a>
         <a href="#cta" class="btn btn-primary">Get Protected</a>
-      </div>
+      </div> -->
 
       <button class="nav-toggle" id="navToggle" aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -3362,8 +3589,8 @@
         </p>
 
         <div class="hero-actions reveal reveal-delay-3">
-          <a href="#cta" class="btn btn-primary btn-large">Schedule a Security Review</a>
-          <a href="#services" class="btn btn-outline-ice btn-large">View Services</a>
+          <a href="" class="btn btn-primary btn-large">Schedule a Security Review</a>
+          <a href="" class="btn btn-outline-ice btn-large">View Services</a>
         </div>
 
         <div class="hero-trust reveal reveal-delay-4">
@@ -3415,21 +3642,12 @@
   <section id="services" class="section">
     <div class="container">
       <div class="services-header">
-        <div>
-          <div class="section-eyebrow reveal">
-            <div class="eyebrow-line"></div>
-            <div class="eyebrow-text">Core Capabilities</div>
-          </div>
-          <h2 class="section-title reveal reveal-delay-1">
-            Our Services
-          </h2>
+        <div class="section-eyebrow reveal" style="justify-content:center;">
+          <div class="eyebrow-line"></div>
+          <div class="eyebrow-text">Core Capabilities</div>
+          <div class="eyebrow-line"></div>
         </div>
-        <div>
-          <p class="section-sub reveal reveal-delay-2">
-            From strategic advisory to hands-on managed operations, we deliver customized security programs that protect
-            your most critical assets without disrupting your business velocity.
-          </p>
-        </div>
+        <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">Our Services</h2>
       </div>
 
       <div class="services-grid stagger-children" id="servicesGrid">
@@ -3450,13 +3668,13 @@
             <p class="service-desc">Full-scope penetration testing, red/purple team ops, and AI/LLM red teaming across
               network, web, API, and cloud environments.</p>
             <div class="service-footer">
-              <a href="#cta" class="service-link">Learn more
+              <a href="" class="service-link">Learn more
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M3 8h10M9 4l4 4-4 4" />
                 </svg>
               </a>
-              <a href="#cta" class="service-arrow-btn" aria-label="Learn more">
+              <a href="" class="service-arrow-btn" aria-label="Learn more">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M4 12L12 4M5 4h7v7" />
@@ -3482,13 +3700,13 @@
             <p class="service-desc">SOC architecture, Zero Trust implementation, and DevSecOps integration — elevating
               your security program from reactive to resilient.</p>
             <div class="service-footer">
-              <a href="#cta" class="service-link">Learn more
+              <a href="" class="service-link">Learn more
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M3 8h10M9 4l4 4-4 4" />
                 </svg>
               </a>
-              <a href="#cta" class="service-arrow-btn" aria-label="Learn more">
+              <a href="" class="service-arrow-btn" aria-label="Learn more">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M4 12L12 4M5 4h7v7" />
@@ -3513,13 +3731,13 @@
             <p class="service-desc">24x7 AI-augmented MDR with managed SIEM/SOAR, continuous exposure monitoring,
               insider threat detection, and on-demand IR retainer.</p>
             <div class="service-footer">
-              <a href="#cta" class="service-link">Learn more
+              <a href="" class="service-link">Learn more
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M3 8h10M9 4l4 4-4 4" />
                 </svg>
               </a>
-              <a href="#cta" class="service-arrow-btn" aria-label="Learn more">
+              <a href="" class="service-arrow-btn" aria-label="Learn more">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M4 12L12 4M5 4h7v7" />
@@ -3545,13 +3763,13 @@
             <p class="service-desc">Enterprise risk programs aligned to NIST CSF &amp; ISO 27001, with regulatory
               compliance across HIPAA, SOX, PCI-DSS, and SOC 2.</p>
             <div class="service-footer">
-              <a href="#cta" class="service-link">Learn more
+              <a href="" class="service-link">Learn more
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M3 8h10M9 4l4 4-4 4" />
                 </svg>
               </a>
-              <a href="#cta" class="service-arrow-btn" aria-label="Learn more">
+              <a href="" class="service-arrow-btn" aria-label="Learn more">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M4 12L12 4M5 4h7v7" />
@@ -3576,13 +3794,13 @@
             <p class="service-desc">CISO-as-a-Service, AI security governance, M&amp;A due diligence, and board-level
               security briefings from seasoned practitioners.</p>
             <div class="service-footer">
-              <a href="#cta" class="service-link">Learn more
+              <a href="" class="service-link">Learn more
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M3 8h10M9 4l4 4-4 4" />
                 </svg>
               </a>
-              <a href="#cta" class="service-arrow-btn" aria-label="Learn more">
+              <a href="" class="service-arrow-btn" aria-label="Learn more">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M4 12L12 4M5 4h7v7" />
@@ -3596,31 +3814,7 @@
     </div>
   </section>
 
-  <!-- ============================================
-     PROOF STATS
-     ============================================ -->
-  <!-- <section id="proof">
-    <div class="container">
-      <div class="proof-grid">
-        <div class="proof-item reveal">
-          <div class="proof-num"><span id="stat1">0</span><sup>%</sup></div>
-          <div class="proof-label">Customer Satisfaction<br>Rate</div>
-        </div>
-        <div class="proof-item reveal reveal-delay-1">
-          <div class="proof-num"><span id="stat2">0</span><sub>+</sub></div>
-          <div class="proof-label">Sites<br>Secured</div>
-        </div>
-        <div class="proof-item reveal reveal-delay-2">
-          <div class="proof-num"><span id="stat3">0</span><sub>+</sub></div>
-          <div class="proof-label">Years of<br>Expertise</div>
-        </div>
-        <div class="proof-item reveal reveal-delay-3">
-          <div class="proof-num"><span id="stat4">0</span><sub>+</sub></div>
-          <div class="proof-label">Industries<br>Served</div>
-        </div>
-      </div>
-    </div>
-  </section> -->
+
 
   <!-- ============================================
      AI SECURITY
@@ -3638,16 +3832,16 @@
         </div>
         <h2 class="section-title reveal reveal-delay-1">At the Forefront of <span style="color:var(--ice);">AI-Powered
             Defense</span></h2>
-        <p class="section-sub reveal reveal-delay-2" style="max-width:620px;margin:0 auto;">We integrate AI capabilities
-          across every service line — from AI-augmented defense through offensive AI red teaming — helping organizations
-          secure their AI deployments and leverage AI to strengthen their overall security posture.</p>
+
       </div>
 
       <!-- 4 Capability Cards -->
       <div class="ais-grid">
 
         <!-- 01 AI / LLM Red Teaming -->
-        <div class="ais-card reveal">
+
+        <a class="ais-card reveal" href="">
+
           <div class="ais-card-head">
             <div class="ais-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -3669,10 +3863,11 @@
             <li>Data poisoning, model inversion &amp; membership inference</li>
             <li>MITRE ATLAS attack execution &amp; OWASP LLM Top 10</li>
           </ul>
-        </div>
+
+        </a>
 
         <!-- 02 AI-Augmented SOC -->
-        <div class="ais-card reveal reveal-delay-1">
+        <a class="ais-card reveal reveal-delay-1" href="">
           <div class="ais-card-head">
             <div class="ais-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -3693,10 +3888,10 @@
             <li>AI-driven SOAR playbook automation &amp; orchestration</li>
             <li>Behavioral baselining &amp; insider risk AI analytics</li>
           </ul>
-        </div>
+        </a>
 
         <!-- 03 AI Security Governance -->
-        <div class="ais-card reveal reveal-delay-2">
+        <a class="ais-card reveal reveal-delay-2" href="">
           <div class="ais-card-head">
             <div class="ais-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -3718,10 +3913,10 @@
             <li>AI supply chain &amp; third-party model risk assessment</li>
             <li>Executive AI risk briefings &amp; compliance readiness</li>
           </ul>
-        </div>
+        </a>
 
         <!-- 04 AI Security Tooling -->
-        <div class="ais-card reveal reveal-delay-3">
+        <a class="ais-card reveal reveal-delay-3" href="">
           <div class="ais-card-head">
             <div class="ais-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -3745,12 +3940,12 @@
             <li>Evaluation: RAGAS, LangChain, LlamaIndex frameworks</li>
             <li>Cloud guardrails: Azure Content Safety, AWS Bedrock, GCP Vertex</li>
           </ul>
-        </div>
+        </a>
 
       </div>
 
       <!-- Key Platforms Strip -->
-      <div class="ais-tools-strip reveal">
+      <div class="ais-tools-strip reveal" href="">
         <span class="ais-tools-label">Key Platforms</span>
         <div class="ais-tools-chips">
           <span class="ais-tool-chip">Garak</span>
@@ -3771,479 +3966,271 @@
     </div>
   </section>
 
+
+
+
   <!-- ============================================
-     TECH TOOLS
+     INDUSTRIES
      ============================================ -->
-  <section id="tools" class="section"
-    style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-    <div class="container">
-      <div style="text-align:center;margin-bottom:var(--sp-5);">
+  <section id="industries" class="section" style="overflow:hidden;">
+    <div class="industries-bg-text">SECTORS</div>
+    <div class="container" style="position:relative;z-index:1;">
+
+      <!-- Centered header -->
+      <div class="isc-header">
         <div class="section-eyebrow reveal" style="justify-content:center;">
           <div class="eyebrow-line"></div>
-          <div class="eyebrow-text">Technical Capabilities &amp; Tools</div>
+          <div class="eyebrow-text">Sectors We Protect</div>
           <div class="eyebrow-line"></div>
         </div>
-        <h2 class="section-title reveal reveal-delay-1">Industry-Leading Platforms &amp; Tools</h2>
-        <p class="section-sub reveal reveal-delay-2" style="max-width:560px;margin:0 auto;">Click any category to
-          explore the full stack of platforms and frameworks we deploy across engagements.</p>
+
       </div>
 
-      <div class="tcap-grid">
+    </div>
 
-        <!-- 01 AI / Red Team -->
-        <div class="tcap-card reveal">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M12 2a4 4 0 014 4v1h1a3 3 0 010 6h-1v1a4 4 0 01-8 0v-1H7a3 3 0 010-6h1V6a4 4 0 014-4z" />
-                  <circle cx="12" cy="10" r="2" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">AI / Red Team</div>
-                <div class="tcap-count">17 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
-          </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">Garak</span>
-            <span class="tcap-chip featured">HiddenLayer</span>
-            <span class="tcap-chip featured">Azure AI Safety</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">PromptBench</span><span class="tcap-chip">AutoJailbreak</span><span
-                class="tcap-chip">PromptFuzzer</span><span class="tcap-chip">RAGAS</span><span
-                class="tcap-chip">LangChain</span><span class="tcap-chip">LlamaIndex</span><span
-                class="tcap-chip">TextAttack</span><span class="tcap-chip">OpenAttack</span><span
-                class="tcap-chip">Lakera Guard</span><span class="tcap-chip">Protect AI</span><span
-                class="tcap-chip">CalypsoAI</span><span class="tcap-chip">Robust Intelligence</span><span
-                class="tcap-chip">AWS Bedrock Guardrails</span><span class="tcap-chip">GCP Vertex AI</span>
-            </div>
-          </div>
-        </div>
+    <!-- Full-width horizontal marquee (outside container for edge-to-edge) -->
+    <div class="isc-marquee-outer reveal">
+      <div class="isc-marquee-track">
 
-        <!-- 02 Pen Testing -->
-        <div class="tcap-card reveal reveal-delay-1">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <path d="M7 8l3 4-3 4M13 16h4" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">Pen Testing</div>
-                <div class="tcap-count">15 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <!-- Set 1 -->
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M12 8v8M8 12h8" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">Kali Linux</span>
-            <span class="tcap-chip featured">Burp Suite Pro</span>
-            <span class="tcap-chip featured">Metasploit</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">Core Impact (CICP)</span><span class="tcap-chip">Nmap</span><span
-                class="tcap-chip">Impacket</span><span class="tcap-chip">BloodHound</span><span
-                class="tcap-chip">PowerSploit</span><span class="tcap-chip">Mimikatz</span><span
-                class="tcap-chip">CrackMapExec</span><span class="tcap-chip">Nikto</span><span
-                class="tcap-chip">SQLmap</span><span class="tcap-chip">Responder</span><span class="tcap-chip">Cobalt
-                Strike</span><span class="tcap-chip">Wireshark</span>
-            </div>
-          </div>
-        </div>
+          <div class="isc-name">Healthcare</div>
+        </a>
 
-        <!-- 03 SIEM / SOC -->
-        <div class="tcap-card reveal reveal-delay-2">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M3 12h4l3-8 4 16 3-8h4" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">SIEM / SOC</div>
-                <div class="tcap-count">8 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 20h18" />
+              <rect x="4" y="12" width="4" height="8" rx="1" />
+              <rect x="10" y="7" width="4" height="13" rx="1" />
+              <rect x="16" y="4" width="4" height="16" rx="1" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">Splunk Enterprise</span>
-            <span class="tcap-chip featured">MS Sentinel</span>
-            <span class="tcap-chip featured">IBM QRadar</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">HP ArcSight</span><span class="tcap-chip">ELK/OpenSearch</span><span
-                class="tcap-chip">Chronicle SIEM</span><span class="tcap-chip">Splunk Phantom</span><span
-                class="tcap-chip">Palo Alto XSOAR</span>
-            </div>
-          </div>
-        </div>
+          <div class="isc-name">Financial Services</div>
+        </a>
 
-        <!-- 04 Endpoint / EDR -->
-        <div class="tcap-card reveal reveal-delay-3">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M12 3l8 4v5c0 5-3.5 9-8 10C7.5 21 4 17 4 12V7l8-4z" />
-                  <path d="M9 12l2 2 4-4" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">Endpoint / EDR</div>
-                <div class="tcap-count">9 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(234,179,8,0.13);border:1px solid rgba(234,179,8,0.22);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">CrowdStrike Falcon</span>
-            <span class="tcap-chip featured">SentinelOne</span>
-            <span class="tcap-chip featured">MS Defender ATP</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">Carbon Black</span><span class="tcap-chip">Tanium</span><span
-                class="tcap-chip">FireEye HX</span><span class="tcap-chip">Darktrace AIML</span><span
-                class="tcap-chip">Varonis Datalert</span><span class="tcap-chip">WDATP</span>
-            </div>
-          </div>
-        </div>
+          <div class="isc-name">Utilities &amp; Energy</div>
+        </a>
 
-        <!-- 05 Threat Intel -->
-        <div class="tcap-card reveal">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <ellipse cx="12" cy="12" rx="10" ry="4" />
-                  <ellipse cx="12" cy="12" rx="6" ry="2" />
-                  <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">Threat Intel</div>
-                <div class="tcap-count">9 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(249,115,22,0.13);border:1px solid rgba(249,115,22,0.22);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">Recorded Future</span>
-            <span class="tcap-chip featured">MITRE ATT&amp;CK</span>
-            <span class="tcap-chip featured">VirusTotal</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">MITRE ATLAS</span><span class="tcap-chip">STIX/TAXII</span><span
-                class="tcap-chip">OpenCTI</span><span class="tcap-chip">ThreatConnect</span><span
-                class="tcap-chip">Anomali</span><span class="tcap-chip">Shodan</span><span class="tcap-chip">Zero-day
-                analysis</span>
-            </div>
-          </div>
-        </div>
+          <div class="isc-name">Manufacturing</div>
+        </a>
 
-        <!-- 06 Vuln Management -->
-        <div class="tcap-card reveal reveal-delay-1">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4-4" />
-                  <path d="M11 8v3l2 2" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">Vuln Management</div>
-                <div class="tcap-count">7 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(0,102,255,0.13);border:1px solid rgba(0,102,255,0.22);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="2" />
+              <path d="M12 10V4M8.5 14.5l-5 2M15.5 14.5l5 2" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">Qualys VMDR</span>
-            <span class="tcap-chip featured">Tenable.io</span>
-            <span class="tcap-chip featured">Rapid7 InsightVM</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">CrowdStrike Exposure Mgmt</span><span class="tcap-chip">ServiceNow VR &amp;
-                SecOps</span><span class="tcap-chip">Axonius</span><span class="tcap-chip">Tenable Cloud Security</span>
-            </div>
-          </div>
-        </div>
+          <div class="isc-name">Automotive</div>
+        </a>
 
-        <!-- 07 Cloud Security -->
-        <div class="tcap-card reveal reveal-delay-2">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M18 10a6 6 0 10-11.9 1A4 4 0 106 18h12a4 4 0 000-8z" />
-                  <path d="M12 14v4M10 16h4" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">Cloud Security</div>
-                <div class="tcap-count">5 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(139,92,246,0.13);border:1px solid rgba(139,92,246,0.22);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 21h18M3 10h18M12 3L3 10M12 3l9 7" />
+              <rect x="6" y="10" width="3" height="11" />
+              <rect x="10.5" y="10" width="3" height="11" />
+              <rect x="15" y="10" width="3" height="11" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">Azure Defender</span>
-            <span class="tcap-chip featured">AWS Security Hub</span>
-            <span class="tcap-chip featured">GCP SCC</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">CNAPP / CSPM</span><span class="tcap-chip">Azure OpenAI Guard</span><span
-                class="tcap-chip">AWS GuardDuty</span><span class="tcap-chip">AWS Inspector</span>
-            </div>
-          </div>
-        </div>
+          <div class="isc-name">Government</div>
+        </a>
 
-        <!-- 08 DLP / Data -->
-        <div class="tcap-card reveal reveal-delay-3">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <ellipse cx="12" cy="5" rx="8" ry="3" />
-                  <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
-                  <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">DLP / Data</div>
-                <div class="tcap-count">9 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(0,229,255,0.10);border:1px solid rgba(0,229,255,0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round">
+              <rect x="7" y="7" width="10" height="10" rx="1" />
+              <path d="M9 7V4M12 7V4M15 7V4M9 20v-3M12 20v-3M15 20v-3M7 9H4M7 12H4M7 15H4M20 9h-3M20 12h-3M20 15h-3" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">Digital Guardian</span>
-            <span class="tcap-chip featured">Microsoft Purview</span>
-            <span class="tcap-chip featured">Varonis</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">Symantec DLP</span><span class="tcap-chip">Tripwire</span><span
-                class="tcap-chip">IBM InfoSphere Guardium</span><span class="tcap-chip">Websense</span><span
-                class="tcap-chip">Forcepoint</span><span class="tcap-chip">CASB solutions</span>
-            </div>
-          </div>
-        </div>
+          <div class="isc-name">Technology</div>
+        </a>
 
-        <!-- 09 Network / Firewall -->
-        <div class="tcap-card reveal">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <rect x="2" y="6" width="20" height="12" rx="2" />
-                  <path d="M6 12h12M12 9v6" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">Network / Firewall</div>
-                <div class="tcap-count">9 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">Palo Alto NGFW</span>
-            <span class="tcap-chip featured">Cisco Firepower</span>
-            <span class="tcap-chip featured">Fortinet FortiGate</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">VMware NSX</span><span class="tcap-chip">CheckPoint</span><span
-                class="tcap-chip">Snort IDS/IPS</span><span class="tcap-chip">Zeek</span><span class="tcap-chip">NASL
-                Scripting</span><span class="tcap-chip">Linux IPTables/VPN</span>
-            </div>
-          </div>
-        </div>
+          <div class="isc-name">Retail</div>
+        </a>
 
-        <!-- 10 Identity / IAM -->
-        <div class="tcap-card reveal reveal-delay-1">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="8" cy="8" r="3" />
-                  <path d="M8 11v8" />
-                  <path d="M11 8h5l2 3-2 3h-5" />
-                  <circle cx="15" cy="11" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">Identity / IAM</div>
-                <div class="tcap-count">9 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(99,102,241,0.13);border:1px solid rgba(99,102,241,0.22);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M22 10l-10-5L2 10l10 5 10-5z" />
+              <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">CyberArk PAM</span>
-            <span class="tcap-chip featured">Okta</span>
-            <span class="tcap-chip featured">Zero Trust</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">BeyondTrust</span><span class="tcap-chip">Microsoft Active Directory</span><span
-                class="tcap-chip">Azure AD / Entra ID</span><span class="tcap-chip">Mimecast</span><span
-                class="tcap-chip">Forcepoint Email</span><span class="tcap-chip">MFA</span>
-            </div>
-          </div>
-        </div>
+          <div class="isc-name">Education</div>
+        </a>
 
-        <!-- 11 Automation -->
-        <div class="tcap-card reveal reveal-delay-2">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="3" />
-                  <path
-                    d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">Automation</div>
-                <div class="tcap-count">7 tools</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="3" width="15" height="15" rx="2" />
+              <path d="M17 8h4l1 1v9l-1 1h-4" />
+              <path d="M8 8l5 3.5-5 3.5V8z" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">Python</span>
-            <span class="tcap-chip featured">PowerShell</span>
-            <span class="tcap-chip featured">Power Automate</span>
-          </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">Bash</span><span class="tcap-chip">ServiceNow Scripting</span><span
-                class="tcap-chip">Automation Anywhere RPA</span><span class="tcap-chip">Custom AI/ML test
-                automation</span>
-            </div>
-          </div>
-        </div>
+          <div class="isc-name">Media &amp; Entertainment</div>
+        </a>
 
-        <!-- 12 Frameworks -->
-        <div class="tcap-card reveal reveal-delay-3">
-          <div class="tcap-header" onclick="tcapToggle(this)">
-            <div class="tcap-header-left">
-              <div class="tcap-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
-                  <rect x="9" y="3" width="6" height="4" rx="1" />
-                  <path d="M9 12h6M9 16h4" />
-                </svg>
-              </div>
-              <div>
-                <div class="tcap-category">Frameworks</div>
-                <div class="tcap-count">9 frameworks</div>
-              </div>
-            </div>
-            <div class="tcap-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg></div>
+        <!-- Set 2 — duplicate for seamless loop -->
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M12 8v8M8 12h8" />
+            </svg>
           </div>
-          <div class="tcap-preview">
-            <span class="tcap-chip featured">NIST CSF</span>
-            <span class="tcap-chip featured">ISO 27001</span>
-            <span class="tcap-chip featured">OWASP LLM Top 10</span>
+          <div class="isc-name">Healthcare</div>
+        </a>
+
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 20h18" />
+              <rect x="4" y="12" width="4" height="8" rx="1" />
+              <rect x="10" y="7" width="4" height="13" rx="1" />
+              <rect x="16" y="4" width="4" height="16" rx="1" />
+            </svg>
           </div>
-          <div class="tcap-divider"></div>
-          <div class="tcap-expanded">
-            <div class="tcap-expanded-inner">
-              <span class="tcap-chip">NIST 800-30/61/82/AI RMF</span><span class="tcap-chip">ISO 27035</span><span
-                class="tcap-chip">SABSA</span><span class="tcap-chip">TOGAF</span><span class="tcap-chip">IEC
-                62443</span><span class="tcap-chip">SSAE-16/SOC 2</span><span class="tcap-chip">CIS Benchmarks /
-                STIG</span><span class="tcap-chip">COBIT</span>
-            </div>
+          <div class="isc-name">Financial Services</div>
+        </a>
+
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(234,179,8,0.13);border:1px solid rgba(234,179,8,0.22);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" />
+            </svg>
           </div>
-        </div>
+          <div class="isc-name">Utilities &amp; Energy</div>
+        </a>
+
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(249,115,22,0.13);border:1px solid rgba(249,115,22,0.22);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+          </div>
+          <div class="isc-name">Manufacturing</div>
+        </a>
+
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(0,102,255,0.13);border:1px solid rgba(0,102,255,0.22);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="2" />
+              <path d="M12 10V4M8.5 14.5l-5 2M15.5 14.5l5 2" />
+            </svg>
+          </div>
+          <div class="isc-name">Automotive</div>
+        </a>
+
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(139,92,246,0.13);border:1px solid rgba(139,92,246,0.22);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 21h18M3 10h18M12 3L3 10M12 3l9 7" />
+              <rect x="6" y="10" width="3" height="11" />
+              <rect x="10.5" y="10" width="3" height="11" />
+              <rect x="15" y="10" width="3" height="11" />
+            </svg>
+          </div>
+          <div class="isc-name">Government</div>
+        </a>
+
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(0,229,255,0.10);border:1px solid rgba(0,229,255,0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round">
+              <rect x="7" y="7" width="10" height="10" rx="1" />
+              <path d="M9 7V4M12 7V4M15 7V4M9 20v-3M12 20v-3M15 20v-3M7 9H4M7 12H4M7 15H4M20 9h-3M20 12h-3M20 15h-3" />
+            </svg>
+          </div>
+          <div class="isc-name">Technology</div>
+        </a>
+
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+          </div>
+          <div class="isc-name">Retail</div>
+        </a>
+
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(99,102,241,0.13);border:1px solid rgba(99,102,241,0.22);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M22 10l-10-5L2 10l10 5 10-5z" />
+              <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5" />
+            </svg>
+          </div>
+          <div class="isc-name">Education</div>
+        </a>
+
+        <a class="isc-card">
+          <div class="isc-icon" style="background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="3" width="15" height="15" rx="2" />
+              <path d="M17 8h4l1 1v9l-1 1h-4" />
+              <path d="M8 8l5 3.5-5 3.5V8z" />
+            </svg>
+          </div>
+          <div class="isc-name">Media &amp; Entertainment</div>
+        </a>
 
       </div>
     </div>
   </section>
 
   <!-- ============================================
-     INDUSTRIES
+     TECH TOOLS
      ============================================ -->
-  <section id="industries" class="section">
-    <div class="industries-bg-text">SECTORS</div>
+  <section id="tools" class="section"
+    style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
     <div class="container">
       <div class="ind-layout">
 
@@ -4251,37 +4238,64 @@
         <div class="ind-left">
           <div class="section-eyebrow reveal">
             <div class="eyebrow-line"></div>
-            <div class="eyebrow-text">Sectors We Protect</div>
+            <div class="eyebrow-text">Technical Capabilities &amp; Tools</div>
           </div>
-          <h2 class="section-title reveal reveal-delay-1">Security Expertise<br>Across Every Sector</h2>
-          <p class="section-sub reveal reveal-delay-2">From critical infrastructure to financial services, we bring deep
-            industry knowledge to every engagement — understanding your specific threat landscape before we act.</p>
-          <!-- <div class="ind-stats reveal reveal-delay-2">
-            <div class="ind-stat"><div class="ind-stat-num">10+</div><div class="ind-stat-label">Industries</div></div>
-            <div class="ind-stat"><div class="ind-stat-num">18+</div><div class="ind-stat-label">Yrs Experience</div></div>
-            <div class="ind-stat"><div class="ind-stat-num">30+</div><div class="ind-stat-label">Certifications</div></div>
-          </div> -->
+          <h2 class="section-title reveal reveal-delay-1">Industry-Leading<br>Platforms &amp; Tools</h2>
+          <p class="section-sub reveal reveal-delay-2">A comprehensive arsenal of 100+ platforms, frameworks, and tools
+            — deployed across AI security, pen testing, SIEM/SOC, cloud, and compliance engagements.</p>
+          <div class="ind-stats reveal reveal-delay-2">
+            <div class="ind-stat">
+              <div class="ind-stat-num">12</div>
+              <div class="ind-stat-label">Categories</div>
+            </div>
+            <div class="ind-stat">
+              <div class="ind-stat-num">100+</div>
+              <div class="ind-stat-label">Tools</div>
+            </div>
+            <div class="ind-stat">
+              <div class="ind-stat-num">18+</div>
+              <div class="ind-stat-label">Yrs Experience</div>
+            </div>
+          </div>
           <div class="reveal reveal-delay-3">
-            <a href="#cta" class="btn btn-primary">Discuss Your Industry</a>
+            <a href="" class="btn btn-primary">Discuss Your Stack</a>
           </div>
         </div>
 
-        <!-- RIGHT: vertical scrolling industry cards -->
+        <!-- RIGHT: vertical scrolling tool category cards -->
         <div class="ind-scroll-wrap reveal reveal-delay-2">
           <div class="ind-scroll-track">
 
             <!-- Set 1 -->
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon" style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.2);">
+            <a href="" class="ind-card">
+              <div class="ind-card-icon" style="background:rgba(0,229,255,0.12);border:1px solid rgba(0,229,255,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 014 4v1h1a3 3 0 010 6h-1v1a4 4 0 01-8 0v-1H7a3 3 0 010-6h1V6a4 4 0 014-4z" />
+                  <circle cx="12" cy="10" r="2" />
+                </svg>
+              </div>
+              <div class="ind-card-body">
+                <div class="ind-card-name">AI / Red Team</div>
+                <div class="ind-card-tag">Garak &middot; HiddenLayer &middot; Azure AI Safety &middot; 17 tools</div>
+              </div>
+              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round">
+                  <path d="M2 10L10 2M3 2h7v7" />
+                </svg></div>
+            </a>
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.22);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <path d="M12 8v8M8 12h8" />
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M7 8l3 4-3 4M13 16h4" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Healthcare</div>
-                <div class="ind-card-tag">HIPAA · PHI Protection · Ransomware Defense</div>
+                <div class="ind-card-name">Pen Testing</div>
+                <div class="ind-card-tag">Kali Linux &middot; Burp Suite Pro &middot; Metasploit &middot; 15 tools</div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
@@ -4289,19 +4303,36 @@
                 </svg></div>
             </a>
 
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.2);">
+            <a href="" class="ind-card">
+              <div class="ind-card-icon"
+                style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M3 12h4l3-8 4 16 3-8h4" />
+                </svg>
+              </div>
+              <div class="ind-card-body">
+                <div class="ind-card-name">SIEM / SOC</div>
+                <div class="ind-card-tag">Splunk &middot; MS Sentinel &middot; IBM QRadar &middot; 8 tools</div>
+              </div>
+              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round">
+                  <path d="M2 10L10 2M3 2h7v7" />
+                </svg></div>
+            </a>
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.22);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <path d="M3 20h18" />
-                  <rect x="4" y="12" width="4" height="8" rx="1" />
-                  <rect x="10" y="7" width="4" height="13" rx="1" />
-                  <rect x="16" y="4" width="4" height="16" rx="1" />
+                  <path d="M12 3l8 4v5c0 5-3.5 9-8 10C7.5 21 4 17 4 12V7l8-4z" />
+                  <path d="M9 12l2 2 4-4" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Financial Services</div>
-                <div class="ind-card-tag">PCI DSS · Fraud Prevention · SOX Compliance</div>
+                <div class="ind-card-name">Endpoint / EDR</div>
+                <div class="ind-card-tag">CrowdStrike &middot; SentinelOne &middot; MS Defender ATP &middot; 9 tools
+                </div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
@@ -4309,16 +4340,79 @@
                 </svg></div>
             </a>
 
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon" style="background:rgba(234,179,8,0.13);border:1px solid rgba(234,179,8,0.22);">
+            <a href="" class="ind-card">
+              <div class="ind-card-icon"
+                style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <ellipse cx="12" cy="12" rx="10" ry="4" />
+                  <ellipse cx="12" cy="12" rx="6" ry="2" />
+                  <circle cx="12" cy="12" r="1" fill="#a855f7" stroke="none" />
+                </svg>
+              </div>
+              <div class="ind-card-body">
+                <div class="ind-card-name">Threat Intel</div>
+                <div class="ind-card-tag">Recorded Future &middot; MITRE ATT&amp;CK &middot; VirusTotal &middot; 9 tools
+                </div>
+              </div>
+              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round">
+                  <path d="M2 10L10 2M3 2h7v7" />
+                </svg></div>
+            </a>
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon"
+                style="background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4-4M11 8v3l2 2" />
+                </svg>
+              </div>
+              <div class="ind-card-body">
+                <div class="ind-card-name">Vuln Management</div>
+                <div class="ind-card-tag">Qualys VMDR &middot; Tenable.io &middot; Rapid7 InsightVM &middot; 7 tools
+                </div>
+              </div>
+              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round">
+                  <path d="M2 10L10 2M3 2h7v7" />
+                </svg></div>
+            </a>
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon"
+                style="background:rgba(14,165,233,0.12);border:1px solid rgba(14,165,233,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M18 10a6 6 0 10-11.9 1A4 4 0 106 18h12a4 4 0 000-8z" />
+                  <path d="M12 14v4M10 16h4" />
+                </svg>
+              </div>
+              <div class="ind-card-body">
+                <div class="ind-card-name">Cloud Security</div>
+                <div class="ind-card-tag">Azure Defender &middot; AWS Security Hub &middot; GCP SCC &middot; 5 tools
+                </div>
+              </div>
+              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round">
+                  <path d="M2 10L10 2M3 2h7v7" />
+                </svg></div>
+            </a>
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon" style="background:rgba(234,179,8,0.12);border:1px solid rgba(234,179,8,0.22);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" />
+                  <ellipse cx="12" cy="5" rx="8" ry="3" />
+                  <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                  <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Utilities &amp; Energy</div>
-                <div class="ind-card-tag">ICS/SCADA · Critical Infrastructure · NERC CIP</div>
+                <div class="ind-card-name">DLP / Data</div>
+                <div class="ind-card-tag">Digital Guardian &middot; MS Purview &middot; Varonis &middot; 9 tools</div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
@@ -4326,57 +4420,19 @@
                 </svg></div>
             </a>
 
-            <a href="#cta" class="ind-card">
+            <a href="" class="ind-card">
               <div class="ind-card-icon"
-                style="background:rgba(249,115,22,0.13);border:1px solid rgba(249,115,22,0.22);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="1.6" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="3" />
-                  <path
-                    d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                </svg>
-              </div>
-              <div class="ind-card-body">
-                <div class="ind-card-name">Manufacturing</div>
-                <div class="ind-card-tag">OT Security · IP Protection · IEC 62443</div>
-              </div>
-              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round">
-                  <path d="M2 10L10 2M3 2h7v7" />
-                </svg></div>
-            </a>
-
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon" style="background:rgba(0,102,255,0.13);border:1px solid rgba(0,102,255,0.22);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="1.6" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="2" />
-                  <path d="M12 10V4M8.5 14.5l-5 2M15.5 14.5l5 2" />
-                </svg>
-              </div>
-              <div class="ind-card-body">
-                <div class="ind-card-name">Automotive</div>
-                <div class="ind-card-tag">Connected Vehicle · Supply Chain · UNECE WP.29</div>
-              </div>
-              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round">
-                  <path d="M2 10L10 2M3 2h7v7" />
-                </svg></div>
-            </a>
-
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon"
-                style="background:rgba(139,92,246,0.13);border:1px solid rgba(139,92,246,0.22);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-linecap="round"
+                style="background:rgba(20,184,166,0.12);border:1px solid rgba(20,184,166,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <path d="M3 21h18M3 10h18M12 3L3 10M12 3l9 7" />
-                  <rect x="6" y="10" width="3" height="11" />
-                  <rect x="10.5" y="10" width="3" height="11" />
-                  <rect x="15" y="10" width="3" height="11" />
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <path d="M6 12h12M12 9v6" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Government</div>
-                <div class="ind-card-tag">FedRAMP · CMMC · Zero Trust · FISMA</div>
+                <div class="ind-card-name">Network / Firewall</div>
+                <div class="ind-card-tag">Palo Alto NGFW &middot; Cisco Firepower &middot; Fortinet &middot; 9 tools
+                </div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
@@ -4384,37 +4440,19 @@
                 </svg></div>
             </a>
 
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon" style="background:rgba(0,229,255,0.10);border:1px solid rgba(0,229,255,0.2);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round">
-                  <rect x="7" y="7" width="10" height="10" rx="1" />
-                  <path
-                    d="M9 7V4M12 7V4M15 7V4M9 20v-3M12 20v-3M15 20v-3M7 9H4M7 12H4M7 15H4M20 9h-3M20 12h-3M20 15h-3" />
-                </svg>
-              </div>
-              <div class="ind-card-body">
-                <div class="ind-card-name">Technology</div>
-                <div class="ind-card-tag">SaaS Security · DevSecOps · Cloud Native</div>
-              </div>
-              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round">
-                  <path d="M2 10L10 2M3 2h7v7" />
-                </svg></div>
-            </a>
-
-            <a href="#cta" class="ind-card">
+            <a href="" class="ind-card">
               <div class="ind-card-icon"
-                style="background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.2);">
+                style="background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.22);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <path d="M16 10a4 4 0 01-8 0" />
+                  <circle cx="8" cy="8" r="3" />
+                  <path d="M8 11v8M11 8h5l2 3-2 3h-5" />
+                  <circle cx="15" cy="11" r="1" fill="#ec4899" stroke="none" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Retail</div>
-                <div class="ind-card-tag">PCI Compliance · E-Commerce · Fraud</div>
+                <div class="ind-card-name">Identity / IAM</div>
+                <div class="ind-card-tag">CyberArk PAM &middot; Okta &middot; Azure AD / Entra ID &middot; 9 tools</div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
@@ -4422,18 +4460,19 @@
                 </svg></div>
             </a>
 
-            <a href="#cta" class="ind-card">
+            <a href="" class="ind-card">
               <div class="ind-card-icon"
-                style="background:rgba(99,102,241,0.13);border:1px solid rgba(99,102,241,0.22);">
+                style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.22);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <path d="M22 10l-10-5L2 10l10 5 10-5z" />
-                  <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5" />
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Education</div>
-                <div class="ind-card-tag">FERPA · Data Protection · Research Security</div>
+                <div class="ind-card-name">Automation</div>
+                <div class="ind-card-tag">Python &middot; PowerShell &middot; Power Automate &middot; 7 tools</div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
@@ -4441,19 +4480,20 @@
                 </svg></div>
             </a>
 
-            <a href="#cta" class="ind-card">
+            <a href="" class="ind-card">
               <div class="ind-card-icon"
-                style="background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.2);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round"
+                style="background:rgba(132,204,22,0.12);border:1px solid rgba(132,204,22,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <rect x="2" y="3" width="15" height="15" rx="2" />
-                  <path d="M17 8h4l1 1v9l-1 1h-4" />
-                  <path d="M8 8l5 3.5-5 3.5V8z" />
+                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                  <rect x="9" y="3" width="6" height="4" rx="1" />
+                  <path d="M9 12h6M9 16h4" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Media &amp; Construction</div>
-                <div class="ind-card-tag">IP Security · Access Control · Data Loss</div>
+                <div class="ind-card-name">Frameworks</div>
+                <div class="ind-card-tag">NIST CSF &middot; ISO 27001 &middot; OWASP LLM Top 10 &middot; 9 frameworks
+                </div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
@@ -4461,181 +4501,234 @@
                 </svg></div>
             </a>
 
-            <!-- Set 2 — duplicate for seamless vertical loop -->
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon" style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.2);">
+            <!-- Set 2 (duplicate for seamless loop) -->
+            <a href="" class="ind-card">
+              <div class="ind-card-icon" style="background:rgba(0,229,255,0.12);border:1px solid rgba(0,229,255,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 014 4v1h1a3 3 0 010 6h-1v1a4 4 0 01-8 0v-1H7a3 3 0 010-6h1V6a4 4 0 014-4z" />
+                  <circle cx="12" cy="10" r="2" />
+                </svg>
+              </div>
+              <div class="ind-card-body">
+                <div class="ind-card-name">AI / Red Team</div>
+                <div class="ind-card-tag">Garak &middot; HiddenLayer &middot; Azure AI Safety &middot; 17 tools</div>
+              </div>
+              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round">
+                  <path d="M2 10L10 2M3 2h7v7" />
+                </svg></div>
+            </a>
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.22);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <path d="M12 8v8M8 12h8" />
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M7 8l3 4-3 4M13 16h4" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Healthcare</div>
-                <div class="ind-card-tag">HIPAA · PHI Protection · Ransomware Defense</div>
+                <div class="ind-card-name">Pen Testing</div>
+                <div class="ind-card-tag">Kali Linux &middot; Burp Suite Pro &middot; Metasploit &middot; 15 tools</div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
                   <path d="M2 10L10 2M3 2h7v7" />
                 </svg></div>
             </a>
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.2);">
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon"
+                style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M3 12h4l3-8 4 16 3-8h4" />
+                </svg>
+              </div>
+              <div class="ind-card-body">
+                <div class="ind-card-name">SIEM / SOC</div>
+                <div class="ind-card-tag">Splunk &middot; MS Sentinel &middot; IBM QRadar &middot; 8 tools</div>
+              </div>
+              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round">
+                  <path d="M2 10L10 2M3 2h7v7" />
+                </svg></div>
+            </a>
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.22);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <path d="M3 20h18" />
-                  <rect x="4" y="12" width="4" height="8" rx="1" />
-                  <rect x="10" y="7" width="4" height="13" rx="1" />
-                  <rect x="16" y="4" width="4" height="16" rx="1" />
+                  <path d="M12 3l8 4v5c0 5-3.5 9-8 10C7.5 21 4 17 4 12V7l8-4z" />
+                  <path d="M9 12l2 2 4-4" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Financial Services</div>
-                <div class="ind-card-tag">PCI DSS · Fraud Prevention · SOX Compliance</div>
+                <div class="ind-card-name">Endpoint / EDR</div>
+                <div class="ind-card-tag">CrowdStrike &middot; SentinelOne &middot; MS Defender ATP &middot; 9 tools
+                </div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
                   <path d="M2 10L10 2M3 2h7v7" />
                 </svg></div>
             </a>
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon" style="background:rgba(234,179,8,0.13);border:1px solid rgba(234,179,8,0.22);">
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon"
+                style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <ellipse cx="12" cy="12" rx="10" ry="4" />
+                  <ellipse cx="12" cy="12" rx="6" ry="2" />
+                  <circle cx="12" cy="12" r="1" fill="#a855f7" stroke="none" />
+                </svg>
+              </div>
+              <div class="ind-card-body">
+                <div class="ind-card-name">Threat Intel</div>
+                <div class="ind-card-tag">Recorded Future &middot; MITRE ATT&amp;CK &middot; VirusTotal &middot; 9 tools
+                </div>
+              </div>
+              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round">
+                  <path d="M2 10L10 2M3 2h7v7" />
+                </svg></div>
+            </a>
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon"
+                style="background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4-4M11 8v3l2 2" />
+                </svg>
+              </div>
+              <div class="ind-card-body">
+                <div class="ind-card-name">Vuln Management</div>
+                <div class="ind-card-tag">Qualys VMDR &middot; Tenable.io &middot; Rapid7 InsightVM &middot; 7 tools
+                </div>
+              </div>
+              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round">
+                  <path d="M2 10L10 2M3 2h7v7" />
+                </svg></div>
+            </a>
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon"
+                style="background:rgba(14,165,233,0.12);border:1px solid rgba(14,165,233,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M18 10a6 6 0 10-11.9 1A4 4 0 106 18h12a4 4 0 000-8z" />
+                  <path d="M12 14v4M10 16h4" />
+                </svg>
+              </div>
+              <div class="ind-card-body">
+                <div class="ind-card-name">Cloud Security</div>
+                <div class="ind-card-tag">Azure Defender &middot; AWS Security Hub &middot; GCP SCC &middot; 5 tools
+                </div>
+              </div>
+              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round">
+                  <path d="M2 10L10 2M3 2h7v7" />
+                </svg></div>
+            </a>
+
+            <a href="" class="ind-card">
+              <div class="ind-card-icon" style="background:rgba(234,179,8,0.12);border:1px solid rgba(234,179,8,0.22);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" />
+                  <ellipse cx="12" cy="5" rx="8" ry="3" />
+                  <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                  <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Utilities &amp; Energy</div>
-                <div class="ind-card-tag">ICS/SCADA · Critical Infrastructure · NERC CIP</div>
+                <div class="ind-card-name">DLP / Data</div>
+                <div class="ind-card-tag">Digital Guardian &middot; MS Purview &middot; Varonis &middot; 9 tools</div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
                   <path d="M2 10L10 2M3 2h7v7" />
                 </svg></div>
             </a>
-            <a href="#cta" class="ind-card">
+
+            <a href="" class="ind-card">
               <div class="ind-card-icon"
-                style="background:rgba(249,115,22,0.13);border:1px solid rgba(249,115,22,0.22);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="1.6" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="3" />
-                  <path
-                    d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                </svg>
-              </div>
-              <div class="ind-card-body">
-                <div class="ind-card-name">Manufacturing</div>
-                <div class="ind-card-tag">OT Security · IP Protection · IEC 62443</div>
-              </div>
-              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round">
-                  <path d="M2 10L10 2M3 2h7v7" />
-                </svg></div>
-            </a>
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon" style="background:rgba(0,102,255,0.13);border:1px solid rgba(0,102,255,0.22);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0066ff" stroke-width="1.6" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="2" />
-                  <path d="M12 10V4M8.5 14.5l-5 2M15.5 14.5l5 2" />
-                </svg>
-              </div>
-              <div class="ind-card-body">
-                <div class="ind-card-name">Automotive</div>
-                <div class="ind-card-tag">Connected Vehicle · Supply Chain · UNECE WP.29</div>
-              </div>
-              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round">
-                  <path d="M2 10L10 2M3 2h7v7" />
-                </svg></div>
-            </a>
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon"
-                style="background:rgba(139,92,246,0.13);border:1px solid rgba(139,92,246,0.22);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-linecap="round"
+                style="background:rgba(20,184,166,0.12);border:1px solid rgba(20,184,166,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <path d="M3 21h18M3 10h18M12 3L3 10M12 3l9 7" />
-                  <rect x="6" y="10" width="3" height="11" />
-                  <rect x="10.5" y="10" width="3" height="11" />
-                  <rect x="15" y="10" width="3" height="11" />
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <path d="M6 12h12M12 9v6" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Government</div>
-                <div class="ind-card-tag">FedRAMP · CMMC · Zero Trust · FISMA</div>
+                <div class="ind-card-name">Network / Firewall</div>
+                <div class="ind-card-tag">Palo Alto NGFW &middot; Cisco Firepower &middot; Fortinet &middot; 9 tools
+                </div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
                   <path d="M2 10L10 2M3 2h7v7" />
                 </svg></div>
             </a>
-            <a href="#cta" class="ind-card">
-              <div class="ind-card-icon" style="background:rgba(0,229,255,0.10);border:1px solid rgba(0,229,255,0.2);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round">
-                  <rect x="7" y="7" width="10" height="10" rx="1" />
-                  <path
-                    d="M9 7V4M12 7V4M15 7V4M9 20v-3M12 20v-3M15 20v-3M7 9H4M7 12H4M7 15H4M20 9h-3M20 12h-3M20 15h-3" />
-                </svg>
-              </div>
-              <div class="ind-card-body">
-                <div class="ind-card-name">Technology</div>
-                <div class="ind-card-tag">SaaS Security · DevSecOps · Cloud Native</div>
-              </div>
-              <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round">
-                  <path d="M2 10L10 2M3 2h7v7" />
-                </svg></div>
-            </a>
-            <a href="#cta" class="ind-card">
+
+            <a href="" class="ind-card">
               <div class="ind-card-icon"
-                style="background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.2);">
+                style="background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.22);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <path d="M16 10a4 4 0 01-8 0" />
+                  <circle cx="8" cy="8" r="3" />
+                  <path d="M8 11v8M11 8h5l2 3-2 3h-5" />
+                  <circle cx="15" cy="11" r="1" fill="#ec4899" stroke="none" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Retail</div>
-                <div class="ind-card-tag">PCI Compliance · E-Commerce · Fraud</div>
+                <div class="ind-card-name">Identity / IAM</div>
+                <div class="ind-card-tag">CyberArk PAM &middot; Okta &middot; Azure AD / Entra ID &middot; 9 tools</div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
                   <path d="M2 10L10 2M3 2h7v7" />
                 </svg></div>
             </a>
-            <a href="#cta" class="ind-card">
+
+            <a href="" class="ind-card">
               <div class="ind-card-icon"
-                style="background:rgba(99,102,241,0.13);border:1px solid rgba(99,102,241,0.22);">
+                style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.22);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <path d="M22 10l-10-5L2 10l10 5 10-5z" />
-                  <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5" />
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Education</div>
-                <div class="ind-card-tag">FERPA · Data Protection · Research Security</div>
+                <div class="ind-card-name">Automation</div>
+                <div class="ind-card-tag">Python &middot; PowerShell &middot; Power Automate &middot; 7 tools</div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
                   <path d="M2 10L10 2M3 2h7v7" />
                 </svg></div>
             </a>
-            <a href="#cta" class="ind-card">
+
+            <a href="" class="ind-card">
               <div class="ind-card-icon"
-                style="background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.2);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round"
+                style="background:rgba(132,204,22,0.12);border:1px solid rgba(132,204,22,0.22);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="1.6" stroke-linecap="round"
                   stroke-linejoin="round">
-                  <rect x="2" y="3" width="15" height="15" rx="2" />
-                  <path d="M17 8h4l1 1v9l-1 1h-4" />
-                  <path d="M8 8l5 3.5-5 3.5V8z" />
+                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                  <rect x="9" y="3" width="6" height="4" rx="1" />
+                  <path d="M9 12h6M9 16h4" />
                 </svg>
               </div>
               <div class="ind-card-body">
-                <div class="ind-card-name">Media &amp; Construction</div>
-                <div class="ind-card-tag">IP Security · Access Control · Data Loss</div>
+                <div class="ind-card-name">Frameworks</div>
+                <div class="ind-card-tag">NIST CSF &middot; ISO 27001 &middot; OWASP LLM Top 10 &middot; 9 frameworks
+                </div>
               </div>
               <div class="ind-card-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round">
@@ -4649,6 +4742,8 @@
       </div>
     </div>
   </section>
+
+
 
 
 
@@ -4840,7 +4935,7 @@
           </a> -->
 
           <div class="why-endo-cta reveal reveal-delay-2">
-            <a href="#cta" class="btn btn-primary btn-large">Get Started Today</a>
+            <a href="" class="btn btn-primary btn-large">Get Started Today</a>
           </div>
         </div>
 
@@ -4885,55 +4980,58 @@
                 style="border-radius: 4px;">
             </div> -->
             <div class="nav-logo-text">
-              Endurance Security
-              <span>Solving Cybersecurity Challenges</span>
+              <div class="nav-logo-mark">
+                <img src="images/logo.png" alt="Endurance Security Logo">
+              </div>
+              <!-- Endurance Security -->
+              <!-- <span>Solving Cybersecurity Challenges</span> -->
             </div>
           </a>
           <p style="color: white;">Independent cybersecurity, data protection, and privacy solutions for organizations
-            across public and
-            private sectors. US-based. Business-first.</p>
-          <div class="footer-socials">
-            <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+            across public and private sectors. US-based. Business-first.</p>
+          <a href="mailto:info@endurancesecurity.com"
+            style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--ice);text-decoration:none;margin-top:4px;letter-spacing:0.04em;">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0;">
+              <rect x="1" y="3" width="14" height="10" rx="2" />
+              <path d="M1 5l7 5 7-5" />
+            </svg>
+            info@endurancesecurity.com
+          </a>
+          <div class="footer-socials" style="margin-top:12px;">
+
+            <a href="#" class="social-btn" aria-label="Facebook">f</a>
             <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
-            <a href="#" class="social-btn" aria-label="GitHub">gh</a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+
           </div>
         </div>
 
-        <div>
-          <div class="footer-col-title">Services</div>
-          <ul class="footer-links">
-            <li><a href="#services">Managed Security Services</a></li>
-            <li><a href="#services">Security Transformation</a></li>
-            <li><a href="#services">Risk & Compliance</a></li>
-            <li><a href="#services">Cloud Security</a></li>
-            <li><a href="#services">Advisory Services</a></li>
-            <li><a href="#services">Identity & Data Protection</a></li>
-          </ul>
+        <div class="footer-right">
+          <div>
+            <div class="footer-col-title">Quick Links</div>
+            <ul class="footer-nav-grid">
+              <li><a href="#">Home</a></li>
+              <li><a href="">About</a></li>
+              <li><a href="">Services</a></li>
+              <li><a href="">Tools</a></li>
+              <li><a href="">Certifications</a></li>
+              <li><a href="">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Contact</div>
+            <a href="mailto:info@endurancesecurity.com" class="footer-email-link">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0;">
+                <rect x="1" y="3" width="14" height="10" rx="2" />
+                <path d="M1 5l7 5 7-5" />
+              </svg>
+              info@endurancesecurity.com
+            </a>
+          </div>
         </div>
 
-        <div>
-          <div class="footer-col-title">Industries</div>
-          <ul class="footer-links">
-            <li><a href="#industries">Financial Services</a></li>
-            <li><a href="#industries">Healthcare</a></li>
-            <li><a href="#industries">Government</a></li>
-            <li><a href="#industries">Manufacturing</a></li>
-            <li><a href="#industries">Energy & Utilities</a></li>
-            <li><a href="#industries">Retail & Technology</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Company</div>
-          <ul class="footer-links">
-            <li><a href="#why">About Us</a></li>
-            <li><a href="#approach">Our Approach</a></li>
-            <li><a href="#testimonials">Client Stories</a></li>
-            <li><a href="#cta">Contact</a></li>
-            <li><a href="mailto:careers@endurancesecurity.com">Careers</a></li>
-            <li><a href="#cta">Request Assessment</a></li>
-          </ul>
-        </div>
       </div>
 
       <div class="footer-bottom">
@@ -5122,6 +5220,23 @@
       if (loader) {
         setTimeout(() => loader.classList.add('loaded'), 1000);
       }
+      // Show loader on page navigation
+      document.querySelectorAll('a[href]').forEach(link => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto') || href.startsWith('tel')) return;
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          const fill = document.querySelector('.loader-fill');
+          if (loader) {
+            loader.style.transition = 'none';
+            loader.style.opacity = '1';
+            loader.style.visibility = 'visible';
+            loader.classList.remove('loaded');
+            if (fill) { fill.style.animation = 'none'; fill.offsetHeight; fill.style.animation = ''; }
+          }
+          setTimeout(() => { window.location.href = href; }, 600);
+        });
+      });
 
       /* ── Scroll Progress Bar ── */
       const progressBar = document.getElementById('scrollProgress');

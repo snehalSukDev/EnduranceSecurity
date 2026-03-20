@@ -1,7 +1,7 @@
 {
   "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"python3 -c \\\"\\npath = r'C:/Users/snehal/OneDrive/Documents/Endurance/index.html'\\nwith open(path, 'r', encoding='utf-8') as f:\\n    lines = f.readlines()\\n# Remove lines 3981-4164 (0-index...",
-  "error": "Exit code 49\nPython was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.",
-  "timestamp": "2026-03-18T12:07:12.589Z",
+  "tool_input_preview": "{\"command\":\"cd \\\"C:\\\\Users\\\\snehal\\\\OneDrive\\\\Documents\\\\Endurance\\\" && python -c \\\"\\nimport zipfile, re\\nfrom xml.etree import ElementTree as ET\\n\\ndocx = 'EnduranceSecurity_CompanyProfile (1).docx'\\...",
+  "error": "Exit code 1\nTraceback (most recent call last):\r\n  File \"<string>\", line 22, in <module>\r\n  File \"C:\\Python312\\Lib\\encodings\\cp1252.py\", line 19, in encode\r\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nUnicodeEncodeError: 'charmap' codec can't encode character '\\U0001f3e5' in position 9716: character maps to <undefined>",
+  "timestamp": "2026-03-20T05:31:59.682Z",
   "retry_count": 1
 }
